@@ -9,7 +9,7 @@ only program it starts is `wezterm`.
 Needs [WezTerm](https://wezterm.org).
 
 ```sh
-cargo install --git https://github.com/mborejdo/presiterm presiterm
+cargo install --git https://github.com/mborejdo/presiterm presiterm --locked
 cargo install --path apps/presiterm                         # from a checkout
 cargo install --path apps/presiterm --no-default-features   # no Typst: much smaller, faster build
 ```
@@ -123,11 +123,6 @@ Mermaid (fence or `.mmd`) in the theme's colours; `steps` lights a node per key 
 [fletcher](https://typst.app/universe/package/fletcher) (fetched once, cached) and the palette
 tokens as colours. More: `presiterm handbook diagrams`.
 
-## Film
-
-`presiterm film` (up to 0.2.0) is [flipcard](https://github.com/mborejdo/flipcard) now:
-`flipcard talk/slides.md`.
-
 ## Config
 
 `presiterm.toml` next to the deck or above, or `~/.config/presiterm/config.toml`. Per key the
@@ -150,14 +145,6 @@ display = "Inter"         # headings in a film of the deck (flipcard)
 
 `presiterm config talk/slides.md` shows where each value comes from.
 
-## How it works
-
-- colonmark parses Markdown and colon fences (comrak), deckmark cuts slides of blocks.
-- Text goes onto the window's cell grid as terminal text.
-- Pictures and diagrams are drawn at their cells' pixel size, cached, sent as OSC 1337 images.
-- A font size change is a WezTerm user variable; the slide is laid out again on the new grid.
-- A 300 ms poll reloads the deck and jumps to the first changed line.
-
 ## Examples
 
 `examples/intro` (the dialect), `diagrams` (mermaid, fletcher), `media` (a picture, light
@@ -173,6 +160,14 @@ theme): `presiterm --window examples/intro/slides.md`.
 | [`packages/swatchbook`](packages/swatchbook) | design tokens with a TOML overlay; Inter and Fira Code vendored |
 | [`packages/typstkit`](packages/typstkit) | in-process Typst to PNG, SVG and PDF, vendored fonts, Typst Universe packages |
 | [`xtask`](xtask) | `cargo xtask qa` and the other checks |
+
+## How it works
+
+- colonmark parses Markdown and colon fences (comrak), deckmark cuts slides of blocks.
+- Text goes onto the window's cell grid as terminal text.
+- Pictures and diagrams are drawn at their cells' pixel size, cached, sent as OSC 1337 images.
+- A font size change is a WezTerm user variable; the slide is laid out again on the new grid.
+- A 300 ms poll reloads the deck and jumps to the first changed line.
 
 ## Development
 
