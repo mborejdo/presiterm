@@ -16,7 +16,7 @@ it, then `cargo deny check` and `cargo xtask demo`.
 | `no-shellout` | every `Command::new` in `apps/presiterm/src/` starts `wezterm`, nothing else |
 | `demo` | `presiterm lint` on every example deck, then presents `examples/intro` with `--window` |
 
-Toolchain 1.99.1 (`rust-toolchain.toml`). `[workspace.lints]`: clippy all, pedantic, nursery,
+Toolchain 1.100.1 (`rust-toolchain.toml`). `[workspace.lints]`: clippy all, pedantic, nursery,
 cargo at warn, `-D warnings` in CI; no `unwrap`, `expect`, `panic` or printing outside tests and
 binaries; every `#[allow]` has a `reason`. Conventional commits (`feat:`, `fix:`, `refactor:`,
 `docs:`, `test:`, `chore:`).
